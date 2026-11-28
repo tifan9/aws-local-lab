@@ -1,0 +1,20 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+logs/*.log
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
