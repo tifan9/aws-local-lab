@@ -1,7 +1,9 @@
 
 import argparse
 import shlex
-
+RED = "\033[91m"
+RESET = "\033[0m"
+from .terminal import colorize
 from .docker_manager import DockerManager
 from .health_check import wait_until_healthy
 from .config import (
@@ -85,7 +87,7 @@ def main():
             configure_environment()
 
     except (RuntimeError, TimeoutError) as error:
-        parser.exit(1, f"\nERROR: {error}\n")
+        parser.exit(1, f"\n{RED}ERROR: {error}{RESET}\n")
 
 
 if __name__ == "__main__":

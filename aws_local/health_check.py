@@ -2,7 +2,10 @@ import ssl
 import time
 import urllib.request
 import urllib.error
-
+GREEN = "\033[92m"
+RED = "\033[91m"
+RESET = "\033[0m"
+from .terminal import colorize
 from .config import (
     CA_FILE,
     HEALTH_URL,
@@ -31,7 +34,7 @@ def wait_until_healthy():
                     body = response.read().decode().strip()
 
                     if response.status == 200 and body == "ok":
-                        print("AWS Emulator is healthy.")
+                        print(colorize("✓ AWS Emulator is healthy.", "green"))
                         return True
 
             except (OSError,ssl.SSLError,urllib.error.URLError,TimeoutError):
@@ -39,6 +42,5 @@ def wait_until_healthy():
 
         time.sleep(1)
 
-    raise TimeoutError("AWS Emulator failed its health check. "
-        "Run the logs command to investigate."
-    )
+    raise TimeoutError(f"{RED}✗ AWS Emulator failed its health check. "
+    f"Run the logs command to investigate.{RESET}")

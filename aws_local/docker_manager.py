@@ -1,6 +1,6 @@
 import json
 import subprocess
-
+from .terminal import colorize
 from .config import (
     PROJECT_ROOT,
     IMAGE_NAME,
@@ -55,7 +55,8 @@ class DockerManager:
         if not dockerfile.exists():
             raise RuntimeError("Dockerfile not found.")
 
-        print("Building AWS Emulator image...")
+        print(colorize("Building AWS Emulator image...", "yellow"))
+        print(colorize("This may take a few moments...", "yellow"))
 
         self._run(
             [
@@ -67,7 +68,7 @@ class DockerManager:
             timeout=600
         )
 
-        print("Image built successfully.")
+        print(colorize("AWS Emulator image built successfully.", "green"))
 
     def _inspect_container(self):
         result = subprocess.run(
@@ -132,11 +133,11 @@ class DockerManager:
 
             # Avoid restarting an already running container
             if container["State"]["Running"]:
-                print("AWS Emulator is already running.")
+                print(colorize("AWS Emulator container is already running.", "green"))
                 return
 
             # Reuse the existing stopped container
-            print("Starting existing AWS Emulator container...")
+            print(colorize("Starting existing AWS Emulator container...", "yellow"))
 
             self._run([
                 "docker", "start", CONTAINER_NAME
@@ -147,12 +148,12 @@ class DockerManager:
             # Check whether the image exists
             if not self._image_exists():
 
-                print("AWS Emulator image not found.")
-                print("Building AWS Emulator image...")
+                print(colorize("AWS Emulator image not found.", "red"))
+                print(colorize("Building the image now...", "yellow"))
 
                 self.build_image()
 
-            print("Creating AWS Emulator container...")
+            print(colorize("Creating and starting AWS Emulator container...", "yellow"))
 
             self._run([
                 "docker", "run",
@@ -171,7 +172,7 @@ class DockerManager:
                 "-p", str(PORT)
             ])
 
-        print("AWS Emulator container started.")
+        print(colorize("AWS Emulator container started successfully.", "green"))
 
     def stop(self):
 
@@ -180,20 +181,20 @@ class DockerManager:
         container = self._inspect_container()
 
         if not container:
-            print("Container does not exist.")
+            print(colorize("Container does not exist.", "yellow"))
             return
 
         self._validate_container(container)
 
         if not container["State"]["Running"]:
-            print("Container is already stopped.")
+            print(colorize("Container is already stopped.", "yellow"))
             return
 
         self._run([
             "docker", "stop", CONTAINER_NAME
         ])
 
-        print("Container stopped.")
+        print(colorize("Container stopped.", "green"))
 
     def status(self):
 
@@ -202,14 +203,15 @@ class DockerManager:
         container = self._inspect_container()
 
         if not container:
-            print("AWS Emulator: NOT CREATED")
+            print(colorize("AWS Emulator: NOT CREATED", "red"))
             return
 
         self._validate_container(container)
 
         state = container["State"]["Status"]
+        color = "green" if state == "running" else "yellow"
 
-        print(f"AWS Emulator: {state.upper()}")
+        print(colorize(f"AWS Emulator: {state.upper()}", color))
 
     def logs(self):
 
