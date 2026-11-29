@@ -31,6 +31,7 @@ provider "aws" {
   endpoints {
     s3  = "https://127.0.0.1:9297"
     sts = "https://127.0.0.1:9297"
+    ec2 = "https://127.0.0.1:9297"
   }
 
   s3_use_path_style = true
