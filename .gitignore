@@ -22,3 +22,6 @@ logs/*.log
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# Floci's persisted emulator state
+/floci/data/data/
