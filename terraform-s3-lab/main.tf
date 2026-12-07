@@ -1,4 +1,3 @@
-
 terraform {
   required_providers {
     aws = {
@@ -9,7 +8,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "us-east-1"
+  region = var.region
 
   # Use Floci's single local HTTP endpoint.
   endpoints {

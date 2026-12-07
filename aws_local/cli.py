@@ -1,4 +1,3 @@
-
 import argparse
 
 RED = "\033[91m"

@@ -1,4 +1,3 @@
-
 services:
   floci:
     image: floci/floci:latest
